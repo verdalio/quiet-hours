@@ -27,10 +27,11 @@ footer{text-align:center;color:var(--mute);font:12px system-ui,sans-serif;paddin
 </style></head><body>
 <header><h1>QuiteHoursChi</h1><div class="sub">Soft music for slow evenings. Come as you are, stay as long as you like.</div></header>
 <p class="thought" id="thought"></p>
+<p class="fl" style="color:#9a97b5;font-size:12px;line-height:1.5;margin-top:6px">Heads up: mood, type and lyric tags are guesses from titles. Nothing here has been listened to, so a track may not be as quiet or lyric-free as it looks. Preview before sleeping.</p>
 <div class="chips" id="chips"></div>
 <div class="fl" id="timer"><small>sleep timer</small></div><div class="fl" id="tstat" style="color:#b9a7ff;font-size:13px"></div>
 <main id="list"></main>
-<footer>Tracks play from YouTube. Nothing is hosted here. Tags are guesses from titles, not listened to.</footer>
+<footer>Tracks play from YouTube. Nothing is hosted here. Tags (mood, type, lyrics) are guesses from titles, not listened to. Availability is checked by YouTube embed metadata only; a video can still be removed or restricted.</footer>
 <style>.fl{max-width:560px;margin:10px auto 0;padding:0 20px;display:flex;gap:6px;flex-wrap:wrap;font-family:system-ui,sans-serif;align-items:center}.fl small{color:var(--mute);width:64px;font-size:12px}.chip.s{padding:4px 11px;font-size:12px}.rv{background:#4a3a1a!important;color:#ffd990!important}</style><script>
 let TRACKS=[],shown=30;
 const GROUPS={mood:["all","sleep","focus","flow","uplift"],length:["any","short","mid","hour"],type:["any","piano","orchestral","strings","ambient","lofi"]};
@@ -44,7 +45,7 @@ const fmt=d=>d>=3600?(d/3600).toFixed(d%3600?1:0)+" h":Math.max(1,Math.round(d/6
 function chips(){
  let h=`<div class="fl"><small>search</small><input id="q" value="${esc(sel.q)}" placeholder="title or anime" style="flex:1;background:#181c30;border:1px solid #333a5c;color:#e8e6f0;border-radius:99px;padding:6px 14px;font-size:14px"></div>`;
  for(const g in GROUPS)h+=`<div class="fl"><small>${g}</small>${GROUPS[g].map(v=>`<button class="chip s ${sel[g]===v?"on":""}" data-g="${g}" data-v="${v}">${lab[v]||v}</button>`).join("")}</div>`;
- h+=`<div class="fl"><small>more</small><button class="chip s ${sel.lyrics==="none"?"on":""}" data-g="lyrics" data-v="x">hide lyrical</button><button class="chip s ${sel.fav?"on":""}" data-g="fav" data-v="x">favorites</button></div>`;
+ h+=`<div class="fl"><small>more</small><button class="chip s ${sel.lyrics==="none"?"on":""}" data-g="lyrics" data-v="x">hide titles flagged lyrical</button><button class="chip s ${sel.fav?"on":""}" data-g="fav" data-v="x">favorites</button></div>`;
  const c=document.getElementById("chips");if(c.dataset.built!=="1"||true){const active=document.activeElement&&document.activeElement.id==="q";c.innerHTML=h;if(active){const i=document.getElementById("q");i.focus();i.setSelectionRange(i.value.length,i.value.length)}}
 }
 function render(keep){
@@ -56,7 +57,7 @@ function render(keep){
  document.getElementById("list").innerHTML=(V.length?`<p class="sub">${L.length} tracks</p>`+V.map(t=>`
  <div class="card"><div class="media" data-id="${t.id}"><img loading="lazy" src="https://i.ytimg.com/vi/${t.id}/hqdefault.jpg" alt=""><div class="play">&#9654;</div></div>
  <div class="body"><p class="t">${esc(t.t)}</p><p class="by">${esc(t.b)}</p>
- <div class="tags">${t.l?'<span class="tag rv">has lyrics</span>':""}${t.f?'<span class="tag">favorite</span>':""}<span class="tag">${t.y}</span><span class="tag">${fmt(t.d)}</span>${t.m.map(m=>`<span class="tag">${m}</span>`).join("")}</div>
+ <div class="tags">${t.l?'<span class="tag rv">title says lyrics</span>':""}${t.f?'<span class="tag">favorite</span>':""}<span class="tag">${t.y}</span><span class="tag">${fmt(t.d)}</span>${t.m.map(m=>`<span class="tag">${m}</span>`).join("")}</div>
  ${t.n?`<p class="note">${esc(t.n)}</p>`:""}</div></div>`).join("")+(L.length>shown?'<button class="chip" id="more" style="margin:18px auto;display:block">Show more</button>':""):'<p class="sub">Nothing here yet. Try loosening a filter.</p>');
 }
 document.addEventListener("input",e=>{if(e.target.id==="q"){sel.q=e.target.value;render()}});

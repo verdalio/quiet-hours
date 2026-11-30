@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Quiet Hours</title>
+<style>
+:root{--bg:#0f1220;--card:#181c30;--ink:#e8e6f0;--mute:#9a98b0;--acc:#b9a7ff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Georgia,serif}
+header{padding:36px 20px 8px;max-width:560px;margin:auto}
+h1{font-weight:400;letter-spacing:.04em;margin:0;font-size:30px}
+.sub{color:var(--mute);font-family:system-ui,sans-serif;font-size:14px;margin-top:6px}
+.thought{max-width:560px;margin:18px auto 0;padding:0 20px;color:var(--acc);font-style:italic}
+.chips{max-width:560px;margin:18px auto 0;padding:0 20px;display:flex;gap:8px;flex-wrap:wrap;font-family:system-ui,sans-serif}
+.chip{border:1px solid #333a5c;background:none;color:var(--ink);padding:6px 14px;border-radius:99px;font-size:13px}
+.chip.on{background:var(--acc);color:#14142a;border-color:var(--acc)}
+main{max-width:560px;margin:16px auto 60px;padding:0 20px}
+.card{background:var(--card);border-radius:16px;margin-top:16px;overflow:hidden}
+.media{position:relative;aspect-ratio:16/9;background:#000;cursor:pointer}
+.media img,.media iframe{width:100%;height:100%;border:0;object-fit:cover;display:block}
+.play{position:absolute;inset:0;margin:auto;width:56px;height:56px;border-radius:50%;background:#000a;display:grid;place-items:center;color:#fff;font-size:22px}
+.body{padding:14px 16px 16px}
+.t{font-size:17px;margin:0}.by{color:var(--mute);font:12px system-ui,sans-serif;margin:2px 0 8px}
+.tags{display:flex;gap:6px;flex-wrap:wrap;font:11px system-ui,sans-serif}
+.tag{background:#262b4a;border-radius:6px;padding:3px 8px;color:#c9c6e0}
+.note{margin:12px 0 0;color:var(--mute);font-size:14px;border-left:2px solid var(--acc);padding-left:10px}
+footer{text-align:center;color:var(--mute);font:12px system-ui,sans-serif;padding:0 20px 40px}
+</style></head><body>
+<header><h1>Quiet Hours</h1><div class="sub">Soft music for slow evenings. Come as you are, stay as long as you like.</div></header>
+<p class="thought" id="thought"></p>
+<div class="chips" id="chips"></div>
+<div class="fl" id="timer"><small>sleep timer</small></div><div class="fl" id="tstat" style="color:#b9a7ff;font-size:13px"></div>
+<main id="list"></main>
+<footer>Tracks play from YouTube. Nothing is hosted here.</footer>
+<style>.fl{max-width:560px;margin:10px auto 0;padding:0 20px;display:flex;gap:6px;flex-wrap:wrap;font-family:system-ui,sans-serif;align-items:center}.fl small{color:var(--mute);width:64px;font-size:12px}.chip.s{padding:4px 11px;font-size:12px}.rv{background:#4a3a1a!important;color:#ffd990!important}</style><script>
+const GROUPS={mood:["all","sleep","focus","flow","uplift"],length:["any","short","long"],type:["any","piano","orchestral","strings","ambient","lofi"]};
+const sel={fav:false,mood:"all",length:"any",type:"any",lyrics:"none"};
+let TRACKS=[];
+const THOUGHTS=["Rest is part of the work.","One calm hour can change the next day.","You are allowed to slow down.","Quiet is not empty. It is room.","Be gentle with yourself tonight."];
+document.getElementById("thought").textContent=THOUGHTS[new Date().getDate()%THOUGHTS.length];
+const lab={short:"under 10 min",long:"30 min +"};
+function chips(){
+ let h="";
+ for(const g in GROUPS)h+=`<div class="fl"><small>${g}</small>${GROUPS[g].map(v=>`<button class="chip s ${sel[g]===v?"on":""}" data-g="${g}" data-v="${v}">${lab[v]||v}</button>`).join("")}</div>`;
+ h+=`<div class="fl"><small>more</small><button class="chip s ${sel.lyrics==="none"?"on":""}" data-g="lyrics" data-v="x">no lyrics only</button><button class="chip s ${sel.fav?"on":""}" data-g="fav" data-v="x">favorites</button></div>`;
+ document.getElementById("chips").innerHTML=h;
+}
+function render(){
+ chips();
+ const L=TRACKS.filter(t=>(sel.mood==="all"||t.moods.includes(sel.mood))&&(sel.length==="any"||t.length===sel.length)&&(sel.type==="any"||t.type===sel.type)&&(sel.lyrics!=="none"||t.lyrics!==true)&&(!sel.fav||t.fav));
+ document.getElementById("list").innerHTML=L.length?L.map(t=>`
+ <div class="card"><div class="media" data-id="${t.id}"><img loading="lazy" src="https://i.ytimg.com/vi/${t.id}/hqdefault.jpg" alt=""><div class="play">&#9654;</div></div>
+ <div class="body"><p class="t">${t.title}</p><p class="by">${t.by}</p>
+ <div class="tags">${(t.lyrics===true?'<span class="tag rv">has lyrics</span>':'')+(t.fav?'<span class="tag">favorite</span>':'')}<span class="tag">${t.type}</span><span class="tag">${Math.round(t.dur/60)} min</span>${t.moods.map(m=>`<span class="tag">${m}</span>`).join("")}</div>
+ ${t.note?`<p class="note">${t.note}</p>`:""}</div></div>`).join(""):'<p class="sub">Nothing here yet. Try loosening a filter.</p>';
+}
+let player=null,endAt=0,tick=null;
+const TM=[15,30,45,60];
+function timerUI(){document.getElementById("timer").innerHTML='<small>sleep timer</small>'+TM.map(m=>`<button class="chip s ${endAt&&window._tm===m?"on":""}" data-t="${m}">${m} min</button>`).join("")+(endAt?'<button class="chip s" data-t="0">off</button>':"")}
+function setTimer(m){clearInterval(tick);window._tm=m;if(!m){endAt=0;document.getElementById("tstat").textContent="";timerUI();return}
+ endAt=Date.now()+m*60000;tick=setInterval(check,1000);check();timerUI()}
+function check(){if(!endAt)return;const left=endAt-Date.now();
+ if(left<=0){fadeStop();return}
+ const mm=Math.floor(left/60000),ss=String(Math.floor(left%60000/1000)).padStart(2,"0");
+ document.getElementById("tstat").textContent="Fading out in "+mm+":"+ss+(player?"":" (starts when you press play)")}
+function fadeStop(){clearInterval(tick);endAt=0;timerUI();let v=100;
+ document.getElementById("tstat").textContent="Sleep well.";
+ const f=setInterval(()=>{v-=5;try{player&&player.setVolume(Math.max(v,0))}catch(e){}
+  if(v<=0){clearInterval(f);try{player&&player.pauseVideo();player&&player.setVolume(100)}catch(e){}}},600)}
+document.addEventListener("visibilitychange",check);
+function play(m){const id=m.dataset.id;
+ const host=document.createElement("div");host.id="yt";m.innerHTML="";m.appendChild(host);
+ const mk=()=>{player=new YT.Player("yt",{width:"100%",height:"100%",videoId:id,playerVars:{autoplay:1,rel:0,playsinline:1},events:{onReady:e=>e.target.playVideo()}})};
+ if(window.YT&&YT.Player)mk();else{window.onYouTubeIframeAPIReady=mk;const sc=document.createElement("script");sc.src="https://www.youtube.com/iframe_api";document.head.appendChild(sc)}}
+document.addEventListener("click",e=>{
+ const tb=e.target.closest("[data-t]");if(tb){setTimer(+tb.dataset.t);return}
+ const c=e.target.closest(".chip");if(c){const g=c.dataset.g;if(g==="lyrics")sel.lyrics=sel.lyrics==="none"?"any":"none";else if(g==="fav")sel.fav=!sel.fav;else sel[g]=c.dataset.v;render();return}
+ const m=e.target.closest(".media");if(m&&!m.querySelector("iframe")){
+  document.querySelectorAll(".media iframe").forEach(f=>{const p=f.parentElement;p.innerHTML=`<img src="https://i.ytimg.com/vi/${p.dataset.id}/hqdefault.jpg"><div class="play">&#9654;</div>`});
+  play(m)}
+});
+timerUI();
+fetch("tracks.json").then(r=>r.json()).then(d=>{TRACKS=d;render()});
+</script></body></html>

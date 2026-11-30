@@ -1,0 +1,461 @@
+[
+ {
+  "id": "KtMnDmuhKQs",
+  "title": "Oogway Ascends",
+  "by": "Hans Zimmer",
+  "type": "orchestral",
+  "moods": [
+   "sleep",
+   "flow"
+  ],
+  "length": "short",
+  "status": "ok",
+  "note": "Let the day end the way it needs to. You do not have to finish everything.",
+  "lyrics": false,
+  "fav": true,
+  "dur": 238
+ },
+ {
+  "id": "UIQjL4WkF-4",
+  "title": "Musashi Meditation, 1 hour",
+  "by": "The Way Of The Chosen Man",
+  "type": "ambient",
+  "moods": [
+   "flow",
+   "focus"
+  ],
+  "length": "long",
+  "status": "ok",
+  "note": "Calm is a skill. It gets easier each time you come back.",
+  "lyrics": false,
+  "dur": 3608
+ },
+ {
+  "id": "uLFtmJlzKvE",
+  "title": "Again (piano)",
+  "by": "Your Lie in April OST",
+  "type": "piano",
+  "moods": [
+   "sleep",
+   "focus"
+  ],
+  "length": "short",
+  "status": "ok",
+  "note": "Slow down. Nothing here needs an answer tonight.",
+  "lyrics": false,
+  "dur": 181
+ },
+ {
+  "id": "rOH3R_BRpek",
+  "title": "Yuri on ICE",
+  "by": "Taro Umebayashi",
+  "type": "piano",
+  "moods": [
+   "focus",
+   "flow"
+  ],
+  "length": "short",
+  "status": "ok",
+  "note": "Small steady steps still count as moving.",
+  "lyrics": false,
+  "dur": 221
+ },
+ {
+  "id": "GmmrrfJKY7I",
+  "title": "Inner Peace",
+  "by": "Kung Fu Panda",
+  "type": "orchestral",
+  "moods": [
+   "sleep",
+   "flow"
+  ],
+  "length": "short",
+  "status": "ok",
+  "note": "A short clip. Loop it, or pick a longer one.",
+  "lyrics": false,
+  "dur": 30
+ },
+ {
+  "id": "l0GN40EL1VU",
+  "title": "Summer",
+  "by": "Joe Hisaishi",
+  "type": "piano",
+  "moods": [
+   "uplift",
+   "focus"
+  ],
+  "length": "short",
+  "status": "ok",
+  "note": "A little sunshine for the evening.",
+  "lyrics": false,
+  "dur": 243
+ },
+ {
+  "id": "uBzUfjkdPq4",
+  "title": "Merry Christmas Mr. Lawrence (piano)",
+  "by": "Ryuichi Sakamoto",
+  "type": "piano",
+  "moods": [
+   "sleep",
+   "flow"
+  ],
+  "length": "short",
+  "status": "ok",
+  "note": "Soft and unhurried, like the end of a long day.",
+  "lyrics": false,
+  "dur": 288
+ },
+ {
+  "id": "7maJOI3QMu0",
+  "title": "River Flows in You",
+  "by": "Yiruma",
+  "type": "piano",
+  "moods": [
+   "sleep",
+   "focus"
+  ],
+  "length": "short",
+  "status": "ok",
+  "note": "Let your thoughts float downstream.",
+  "lyrics": false,
+  "dur": 210
+ },
+ {
+  "id": "hpfLKbjTWn0",
+  "title": "A Town with an Ocean View (piano)",
+  "by": "Kiki's Delivery Service",
+  "type": "piano",
+  "moods": [
+   "uplift",
+   "focus"
+  ],
+  "length": "short",
+  "status": "ok",
+  "note": "Good things take time. Be kind to yourself.",
+  "lyrics": false,
+  "dur": 283
+ },
+ {
+  "id": "WmUigVRxfrU",
+  "title": "One Summer's Day (piano)",
+  "by": "Joe Hisaishi",
+  "type": "piano",
+  "moods": [
+   "sleep",
+   "flow"
+  ],
+  "length": "short",
+  "status": "ok",
+  "note": "Breathe in. Breathe out. That is enough for now.",
+  "lyrics": false,
+  "dur": 246
+ },
+ {
+  "id": "apILHAkMpCg",
+  "title": "Hikaru Nara (piano)",
+  "by": "Your Lie in April",
+  "type": "piano",
+  "moods": [
+   "uplift",
+   "focus"
+  ],
+  "length": "short",
+  "status": "ok",
+  "note": "Hope can be quiet too.",
+  "lyrics": false,
+  "dur": 308
+ },
+ {
+  "id": "InyT9Gyoz_o",
+  "title": "On The Nature Of Daylight",
+  "by": "Max Richter",
+  "type": "strings",
+  "moods": [
+   "sleep",
+   "flow"
+  ],
+  "length": "short",
+  "status": "ok",
+  "note": "Some nights just need to be felt, not fixed.",
+  "lyrics": false,
+  "dur": 397
+ },
+ {
+  "id": "0kYc55bXJFI",
+  "title": "Near Light",
+  "by": "Olafur Arnalds",
+  "type": "strings",
+  "moods": [
+   "sleep",
+   "flow"
+  ],
+  "length": "short",
+  "status": "ok",
+  "note": "Dim the lights. The day is done.",
+  "lyrics": false,
+  "dur": 209
+ },
+ {
+  "id": "HkZ8BitJhvc",
+  "title": "Aruarian Dance",
+  "by": "Nujabes",
+  "type": "lofi",
+  "moods": [
+   "flow",
+   "uplift"
+  ],
+  "length": "short",
+  "status": "ok",
+  "note": "Easy rhythm for an easy mind.",
+  "lyrics": false,
+  "dur": 251
+ },
+ {
+  "id": "S0Q4gqBUs7c",
+  "title": "Kerala",
+  "by": "Bonobo",
+  "type": "lofi",
+  "moods": [
+   "flow",
+   "uplift"
+  ],
+  "length": "short",
+  "status": "ok",
+  "note": "Warm and steady. Move at your own pace.",
+  "lyrics": false,
+  "dur": 244
+ },
+ {
+  "id": "tWRfBk_oYEk",
+  "title": "Studio Ghibli Piano, 1 hour",
+  "by": "Ghibli Music BGM",
+  "type": "piano",
+  "moods": [
+   "sleep",
+   "focus"
+  ],
+  "length": "long",
+  "status": "ok",
+  "note": "An hour with nothing to do but rest.",
+  "lyrics": false,
+  "dur": 4543
+ },
+ {
+  "id": "YjohMzHkBqI",
+  "title": "Studio Ghibli Piano Medley",
+  "by": "kno Disney Piano Channel",
+  "type": "piano",
+  "moods": [
+   "sleep",
+   "focus"
+  ],
+  "length": "long",
+  "status": "ok",
+  "note": "Let it play in the background and let the day go.",
+  "lyrics": false,
+  "dur": 6066
+ },
+ {
+  "id": "v5RHMpe7Xbs",
+  "title": "Studio Ghibli Complete Collection",
+  "by": "Cat Trumpet",
+  "type": "piano",
+  "moods": [
+   "sleep",
+   "focus"
+  ],
+  "length": "long",
+  "status": "ok",
+  "note": "Long and gentle. Loop it if you like.",
+  "lyrics": false,
+  "dur": 4447
+ },
+ {
+  "id": "-Zm2MnYBXHY",
+  "title": "Sadness",
+  "by": "One Punch Man OST",
+  "type": "piano",
+  "moods": [
+   "sleep",
+   "flow"
+  ],
+  "length": "short",
+  "status": "ok",
+  "note": "A quiet one. Stay with it.",
+  "lyrics": null,
+  "fav": true,
+  "dur": 112
+ },
+ {
+  "id": "Z2U3NCx_qN8",
+  "title": "Morning (extended)",
+  "by": "Naruto OST",
+  "type": "ambient",
+  "moods": [
+   "sleep",
+   "flow"
+  ],
+  "length": "short",
+  "status": "ok",
+  "note": "Slow morning light, any time of day.",
+  "lyrics": false,
+  "fav": true,
+  "dur": 298
+ },
+ {
+  "id": "sQ2it_oB0WA",
+  "title": "We Must Go",
+  "by": "Run with the Wind OST",
+  "type": "orchestral",
+  "moods": [
+   "focus",
+   "flow"
+  ],
+  "length": "short",
+  "status": "ok",
+  "note": "Take the next step when you are ready.",
+  "lyrics": false,
+  "fav": false,
+  "dur": 375
+ },
+ {
+  "id": "1NXT-YHdaUA",
+  "title": "What I Really Mean",
+  "by": "Yuki Hayashi",
+  "type": "piano",
+  "moods": [
+   "sleep",
+   "focus"
+  ],
+  "length": "short",
+  "status": "ok",
+  "note": "Say it softly. It still counts.",
+  "lyrics": false,
+  "fav": false,
+  "dur": 259
+ },
+ {
+  "id": "lj98mBOuT6U",
+  "title": "Sakamichi",
+  "by": "Yowamushi Pedal OST",
+  "type": "orchestral",
+  "moods": [
+   "uplift",
+   "focus"
+  ],
+  "length": "short",
+  "status": "ok",
+  "note": "A gentle climb. Enjoy the view.",
+  "lyrics": false,
+  "fav": false,
+  "dur": 214
+ },
+ {
+  "id": "nWKPYs54INA",
+  "title": "Your Love Is My Drug (8-bit, slowed)",
+  "by": "etxrnall",
+  "type": "lofi",
+  "moods": [
+   "flow"
+  ],
+  "length": "short",
+  "status": "ok",
+  "note": "Slowed down and softened.",
+  "lyrics": null,
+  "fav": false,
+  "dur": 112
+ },
+ {
+  "id": "K7hZOIVWQ0g",
+  "title": "Again (OST version)",
+  "by": "Your Lie in April",
+  "type": "piano",
+  "moods": [
+   "sleep",
+   "focus"
+  ],
+  "length": "short",
+  "status": "ok",
+  "note": "Same quiet piece, one more time.",
+  "lyrics": false,
+  "fav": false,
+  "dur": 290
+ },
+ {
+  "id": "ejbazkKQhRk",
+  "title": "Next To You",
+  "by": "Ken Arai",
+  "type": "piano",
+  "moods": [
+   "sleep",
+   "flow"
+  ],
+  "length": "short",
+  "status": "ok",
+  "note": "Easy company for a late hour.",
+  "lyrics": null,
+  "fav": false,
+  "dur": 226
+ },
+ {
+  "id": "U9RxGijXy4g",
+  "title": "The Name Of Life (piano)",
+  "by": "Spirited Away",
+  "type": "piano",
+  "moods": [
+   "flow"
+  ],
+  "length": "short",
+  "status": "ok",
+  "note": "Tagged with lyrics: the original has vocals. Skip it for sleep.",
+  "lyrics": true,
+  "fav": false,
+  "dur": 352
+ },
+ {
+  "id": "HGl75kurxok",
+  "title": "Piano Ghibli Collection",
+  "by": "Vangakuz",
+  "type": "piano",
+  "moods": [
+   "sleep",
+   "focus"
+  ],
+  "length": "long",
+  "status": "ok",
+  "note": "Settle in. There is plenty of time.",
+  "lyrics": false,
+  "fav": false,
+  "dur": 5596
+ },
+ {
+  "id": "iYZIUtDAFIw",
+  "title": "You Say Run",
+  "by": "My Hero Academia OST",
+  "type": "orchestral",
+  "moods": [
+   "uplift"
+  ],
+  "length": "short",
+  "status": "ok",
+  "note": "A little lift when you want one. A bit more upbeat.",
+  "lyrics": false,
+  "fav": false,
+  "dur": 232
+ },
+ {
+  "id": "wEWF2xh5E8s",
+  "title": "Sadness and Sorrow (full)",
+  "by": "Naruto OST",
+  "type": "orchestral",
+  "moods": [
+   "flow"
+  ],
+  "length": "short",
+  "status": "ok",
+  "note": "Let it be sad for a while. That is okay.",
+  "lyrics": false,
+  "fav": false,
+  "dur": 439
+ }
+]

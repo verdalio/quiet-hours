@@ -80,7 +80,7 @@ body.red{filter:sepia(1) hue-rotate(-50deg) saturate(2.2) brightness(.7)}
 <footer>Audio only. Tracks stream from YouTube, nothing is hosted here. Tags (mood, type, lyrics) are guesses from titles, not listened to. Availability is checked by YouTube embed metadata only; a video can still be removed or restricted.</footer>
 <style>.fl{max-width:560px;margin:10px auto 0;padding:0 20px;display:flex;gap:6px;flex-wrap:wrap;font-family:system-ui,sans-serif;align-items:center}.fl small{color:var(--mute);width:64px;font-size:12px}.chip.s{padding:4px 11px;font-size:12px}.rv{background:#4a3a1a!important;color:#ffd990!important}</style><script>
 let TRACKS=[],shown=30,QUEUE=[],cur=null,playing=false,order=[],pos=0,shuf=false,mix=true,hist=[];
-const GROUPS={mood:["all","silent","sleep","focus","flow","uplift"],length:["any","short","mid","hour"],type:["any","piano","orchestral","strings","ambient","lofi"]};
+const GROUPS={mood:["all","silent","timeless","sleep","focus","flow","uplift"],length:["any","short","mid","hour"],type:["any","piano","orchestral","strings","ambient","lofi","jazz"]};
 const sel={fav:false,mood:"all",length:"any",type:"any",lyrics:"none",q:""};
 const THOUGHTS=["Rest is part of the work.","One calm hour can change the next day.","You are allowed to slow down.","Quiet is not empty. It is room.","Be gentle with yourself tonight."];
 document.getElementById("thought").textContent=THOUGHTS[new Date().getDate()%THOUGHTS.length];
